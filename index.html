@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Resultados (RAR) - MELI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f3f4f6;
+        }
+        h1, h2, h3, .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .bg-primary {
+            background-color: #2D3277; /* Azul Escuro Meli */
+        }
+        .text-primary {
+            color: #2D3277;
+        }
+        .bg-secondary {
+            background-color: #FFE600; /* Amarelo Meli */
+        }
+        .text-secondary {
+            color: #B3A100;
+        }
+        .border-primary {
+            border-color: #2D3277;
+        }
+        .border-secondary {
+            border-color: #FFE600;
+        }
+        .tab-active {
+            border-bottom: 4px solid #FFE600;
+            color: #2D3277;
+            font-weight: 700;
+            background-color: #f8fafc;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+        .data-table th {
+            background-color: #f1f5f9;
+            text-align: left;
+            padding: 8px 12px;
+            font-weight: 700;
+            color: #334155;
+            border-bottom: 2px solid #cbd5e1;
+            white-space: nowrap;
+        }
+        .data-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+        .data-table tr:hover {
+            background-color: #f8fafc;
+        }
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .table-container thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Cabeçalho / Navegação -->
+    <header class="bg-white sticky top-0 z-50 shadow-md border-b-4 border-secondary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <div class="bg-primary w-12 h-12 rounded-lg flex items-center justify-center text-white font-bold text-2xl shadow-sm">
+                        <i class="fa-solid fa-scale-balanced text-secondary"></i>
+                    </div>
+                    <div>
+                        <span class="font-poppins font-bold text-xl text-primary block leading-tight">Relatório de Resultados</span>
+                        <span class="text-xs font-semibold text-gray-500 tracking-wider">MERCADO LIVRE (RAR)</span>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-2 h-full items-center text-sm font-semibold uppercase tracking-wider">
+                    <button onclick="showSection('visao-geral')" class="nav-btn tab-active px-4 py-7 transition-all duration-300 hover:text-blue-800" id="btn-visao-geral">Visão Geral & Volume</button>
+                    <button onclick="showSection('metas-qualidade')" class="nav-btn px-4 py-7 transition-all duration-300 hover:text-blue-800" id="btn-metas-qualidade">Metas & Qualidade</button>
+                    <button onclick="showSection('entradas-detalhes')" class="nav-btn px-4 py-7 transition-all duration-300 hover:text-blue-800" id="btn-entradas-detalhes">Entradas & Base</button>
+                    <button onclick="showSection('equipe')" class="nav-btn px-4 py-7 transition-all duration-300 hover:text-blue-800" id="btn-equipe">Equipe & Produtividade</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- SECÇÃO: VISÃO GERAL & VOLUME -->
+        <section id="visao-geral" class="content-section active">
+            <div class="bg-primary text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-2 text-secondary">Visão Geral Operacional</h2>
+                    <p class="text-gray-300">Comparativo Mensal Consolidado (Março | Abril | Maio)</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                <!-- Big Numbers Comparativos -->
+                <h3 class="font-bold text-gray-800 border-l-4 border-secondary pl-3 text-lg">Indicadores Principais</h3>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <!-- Base Ativa -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-blue-500">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Base Ativa</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center"><span class="text-sm text-gray-600">Março</span><span class="font-bold text-gray-800">15.080</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-gray-600">Abril</span><span class="font-bold text-gray-800">16.136</span></div>
+                            <div class="flex justify-between items-center bg-blue-50 p-1 rounded"><span class="text-sm text-primary font-bold">Maio</span><span class="font-bold text-primary">16.822</span></div>
+                        </div>
+                    </div>
+                    <!-- Entradas -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-yellow-500">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Entradas (Novos)</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center"><span class="text-sm text-gray-600">Março</span><span class="font-bold text-gray-800">1.372</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-gray-600">Abril</span><span class="font-bold text-gray-800">1.056</span></div>
+                            <div class="flex justify-between items-center bg-yellow-50 p-1 rounded"><span class="text-sm text-yellow-700 font-bold">Maio</span><span class="font-bold text-yellow-700">1.740</span></div>
+                        </div>
+                    </div>
+                    <!-- Encerrados -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-emerald-500">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Total Encerrados</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center"><span class="text-sm text-gray-600">Março</span><span class="font-bold text-gray-800">1.092</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-gray-600">Abril</span><span class="font-bold text-gray-800">596</span></div>
+                            <div class="flex justify-between items-center bg-emerald-50 p-1 rounded"><span class="text-sm text-emerald-700 font-bold">Maio</span><span class="font-bold text-emerald-700">968</span></div>
+                        </div>
+                    </div>
+                    <!-- Audiências -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border-t-4 border-purple-500">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Audiências MELI</p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center"><span class="text-sm text-gray-600">Março</span><span class="font-bold text-gray-800">1.232</span></div>
+                            <div class="flex justify-between items-center"><span class="text-sm text-gray-600">Abril</span><span class="font-bold text-gray-800">908</span></div>
+                            <div class="flex justify-between items-center bg-purple-50 p-1 rounded"><span class="text-sm text-purple-700 font-bold">Maio</span><span class="font-bold text-purple-700">971</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Base Ativa: Rito e Região -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+                        <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-chart-pie text-primary"></i> Composição da Base Ativa</h3>
+                        <div class="overflow-x-auto">
+                            <table class="data-table mb-4">
+                                <thead><tr><th>Métrica</th><th>Março</th><th>Abril</th><th>Maio</th></tr></thead>
+                                <tbody>
+                                    <tr><td class="font-bold">Total Geral</td><td>15.080</td><td>16.136</td><td class="font-bold text-primary">16.822</td></tr>
+                                    <tr class="bg-gray-50"><td colspan="4" class="font-bold text-xs uppercase text-center">Por Rito</td></tr>
+                                    <tr><td>Justiça Comum (JC)</td><td>6.430</td><td>6.745</td><td>7.191</td></tr>
+                                    <tr><td>Juizado Especial (JEC)</td><td>8.650</td><td>9.391</td><td>9.631</td></tr>
+                                    <tr class="bg-gray-50"><td colspan="4" class="font-bold text-xs uppercase text-center">Por Região</td></tr>
+                                    <tr><td>Sudeste</td><td>7.408</td><td>7.891</td><td>8.255</td></tr>
+                                    <tr><td>Nordeste</td><td>5.056</td><td>5.387</td><td>5.486</td></tr>
+                                    <tr><td>Centro-Oeste</td><td>1.520</td><td>1.605</td><td>1.655</td></tr>
+                                    <tr><td>Norte</td><td>872</td><td>928</td><td>918</td></tr>
+                                    <tr><td>Sul</td><td>224</td><td>325</td><td>508</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Volume Operacional (Defesas, Relatórios, etc) -->
+                    <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-100">
+                        <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="fa-solid fa-layer-group text-secondary"></i> Esforço Operacional & Administrativo</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-slate-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-sm text-gray-700 mb-2 uppercase">Defesas e Pautas</h4>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div><span class="text-gray-500">Defesas ENTER (Mar):</span> <span class="font-bold">518</span></div>
+                                    <div><span class="text-gray-500">Defesas ENTER (Abr):</span> <span class="font-bold">254</span></div>
+                                    <div><span class="text-gray-500">Pauta Pendente (Mar):</span> <span class="font-bold">50</span></div>
+                                    <div><span class="text-gray-500">Pauta Pendente (Abr):</span> <span class="font-bold">29</span></div>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-sm text-gray-700 mb-2 uppercase">Migração de Casos (Total: 72)</h4>
+                                <p class="text-xs text-gray-600 mb-2"><strong>Por Região:</strong> Demais Estados (37), Bahia (30), Sul (4), Sudeste (1).</p>
+                                <p class="text-xs text-gray-600">BA:30 | CE:9 | PE:8 | SE:4 | MA:4 | AL:3 | PR:3 | PA:2 | PB:2 | Outros: 1 un. (GO, MG, MS, MT, RN, RS, TO)</p>
+                            </div>
+
+                            <div class="bg-slate-50 p-4 rounded-lg">
+                                <h4 class="font-bold text-sm text-gray-700 mb-2 uppercase">Relatórios e Reuniões</h4>
+                                <ul class="list-disc list-inside text-xs text-gray-600 space-y-1">
+                                    <li><strong>Relatórios Cliente:</strong> Circularização (3), Agenda Meli (Diariamente).</li>
+                                    <li><strong>Reuniões:</strong> Semanal interno | 5 reuniões com cliente (sendo 1 checkpoint enter).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: METAS & QUALIDADE -->
+        <section id="metas-qualidade" class="content-section">
+            <div class="bg-gray-800 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-2 text-secondary">Metas, Acordos e Qualidade</h2>
+                    <p class="text-gray-400">Desempenho de Êxito, Perfil de Encerramentos e Qualidade Técnica</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                
+                <!-- Metas e Sucesso -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Taxa de Sucesso -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <h3 class="font-bold text-gray-800 mb-4 border-b pb-2 border-primary text-lg">Resultados das Metas Cliente</h3>
+                        <p class="text-sm text-gray-600 mb-4 bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                            <strong>Política de Acordos:</strong> O MELI não possui meta de acordo. O projeto interno <strong>AMELIA</strong> avalia subsídios para definir tendência de perda/ganho. Casos de "perda" são classificados no Elaw para o cliente conduzir tratativas de acordo.
+                        </p>
+                        <table class="data-table">
+                            <thead><tr><th>Mês</th><th>Rito</th><th>Meta Cliente</th><th>Resultado Alcançado</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td rowspan="2" class="font-bold align-middle">Março</td><td>Justiça Comum</td><td>67%</td><td class="font-bold text-emerald-600">82,24%</td><td class="text-emerald-500"><i class="fa-solid fa-circle-check"></i> Superada</td></tr>
+                                <tr><td>JEC</td><td>62%</td><td class="font-bold text-emerald-600">74,19%</td><td class="text-emerald-500"><i class="fa-solid fa-circle-check"></i> Superada</td></tr>
+                                <tr class="bg-gray-50"><td rowspan="2" class="font-bold align-middle">Abril</td><td>Justiça Comum</td><td>67%</td><td class="font-bold text-emerald-600">72,32%</td><td class="text-emerald-500"><i class="fa-solid fa-circle-check"></i> Superada</td></tr>
+                                <tr class="bg-gray-50"><td>JEC</td><td>62%</td><td class="font-bold text-emerald-600">66,87%</td><td class="text-emerald-500"><i class="fa-solid fa-circle-check"></i> Superada</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Perfil de Encerramentos -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <h3 class="font-bold text-gray-800 mb-4 border-b pb-2 border-emerald-500 text-lg">Processos Encerrados (Detalhamento)</h3>
+                        <table class="data-table">
+                            <thead><tr><th>Classificação</th><th>Março</th><th>Abril</th><th>Maio</th></tr></thead>
+                            <tbody>
+                                <tr><td><span class="font-semibold text-emerald-600">Favorável</span></td><td>834</td><td>350</td><td>601</td></tr>
+                                <tr><td><span class="font-semibold text-red-600">Desfavorável</span></td><td>212</td><td>178</td><td>334</td></tr>
+                                <tr><td><span class="font-semibold text-blue-600">Acordo (Pré-sentença)</span></td><td>-</td><td>21</td><td>4</td></tr>
+                                <tr><td><span class="font-semibold text-blue-600">Acordo (Pós-sentença)</span></td><td>46</td><td>47</td><td>29</td></tr>
+                                <tr class="bg-gray-100 font-bold"><td class="text-right uppercase">Total Geral</td><td class="text-lg">1.092</td><td class="text-lg">596</td><td class="text-lg text-primary">968</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Qualidade e Audiências Detalhadas -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Detalhamento Audiências -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-purple-500">
+                        <h3 class="font-bold text-gray-800 mb-4 text-lg">Execução de Audiências</h3>
+                        <table class="data-table">
+                            <thead><tr><th>Tipo</th><th>Março</th><th>Abril</th><th>Maio</th></tr></thead>
+                            <tbody>
+                                <tr class="bg-purple-50"><td colspan="4" class="font-bold text-xs uppercase text-center">Audiências MELI</td></tr>
+                                <tr><td>Advogado Interno</td><td>215</td><td>103</td><td>284</td></tr>
+                                <tr><td>Correspondente</td><td>1.017</td><td>805</td><td>657</td></tr>
+                                <tr><td>Interno + Correspondente</td><td>-</td><td>-</td><td>9</td></tr>
+                                <tr class="font-bold border-t-2 border-gray-300"><td>Total Audiências</td><td>1.232</td><td>908</td><td>971</td></tr>
+                                
+                                <tr class="bg-purple-50"><td colspan="4" class="font-bold text-xs uppercase text-center mt-2">Sustentações / Despachos / Sessões</td></tr>
+                                <tr><td>Sustentação MELI (Correspondente)</td><td>3</td><td>2</td><td>-</td></tr>
+                                <tr><td>Sessões de Julgamento</td><td>-</td><td>-</td><td>345</td></tr>
+                                <tr><td>Despachos Realizados</td><td>-</td><td>-</td><td>6 <span class="text-[10px] text-gray-500">(4 PDD/PRN, 2 Bloq. 7M)</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Qualidade e Falhas -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-t-4 border-red-500 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-800 mb-4 text-lg">Qualidade Técnica e Falhas</h3>
+                            <div class="bg-gray-50 p-4 rounded-lg mb-4 border-l-4 border-blue-400">
+                                <h4 class="font-bold text-sm text-gray-700">Qualidade de Audiências (Correspondentes/Internos)</h4>
+                                <p class="text-sm text-gray-600 mt-1">O cliente (MELI) participa de algumas audiências. <strong>Até o momento, não houve reclamações.</strong> Advogados internos e correspondentes informam proativamente quando há casos fora do padrão.</p>
+                            </div>
+                            <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+                                <h4 class="font-bold text-sm text-red-800">Prejuízo / Falha Processual (Maio)</h4>
+                                <p class="text-sm text-gray-700 mb-2">Total Registrado: <strong>4 falhas</strong></p>
+                                <ul class="list-disc list-inside text-xs text-red-700 font-semibold space-y-1">
+                                    <li>Gil (1)</li>
+                                    <li>Aline (1)</li>
+                                    <li>Julia (1)</li>
+                                    <li>Pamela (1)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECÇÃO: ENTRADAS & BASE -->
+        <section id="entradas-detalhes" class="content-section">
+            <div class="bg-slate-700 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-2">Análise de Entradas</h2>
+                    <p class="text-slate-300">Distribuição de Casos Novos por Objeto e Estado</p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-8">
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Entradas por Estado -->
+                    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200">
+                        <div class="bg-gray-100 px-6 py-4 border-b border-gray-200">
+                            <h3 class="font-bold text-gray-800 text-lg">Entradas por Estado (Top Volumes)</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead><tr><th>Estado</th><th>Março</th><th>Abril</th><th>Maio</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-yellow-50"><td class="font-bold">SP</td><td>236</td><td>163</td><td class="font-bold text-yellow-700">389</td></tr>
+                                    <tr class="bg-yellow-50"><td class="font-bold">BA</td><td>283</td><td>229</td><td class="font-bold text-yellow-700">371</td></tr>
+                                    <tr class="bg-yellow-50"><td class="font-bold">RJ</td><td>215</td><td>193</td><td class="font-bold text-yellow-700">285</td></tr>
+                                    <tr class="bg-yellow-50"><td class="font-bold">MG</td><td>109</td><td>111</td><td class="font-bold text-yellow-700">146</td></tr>
+                                    <tr><td class="font-bold">GO</td><td>56</td><td>38</td><td>67</td></tr>
+                                    <tr><td class="font-bold">PR</td><td>54</td><td>39</td><td>65</td></tr>
+                                    <tr><td class="font-bold">RS</td><td>53</td><td>33</td><td>13 (Maio: 63*)</td></tr>
+                                    <tr><td class="font-bold">SC</td><td>42</td><td>29</td><td>35</td></tr>
+                                    <tr><td class="font-bold">PE</td><td>35</td><td>19</td><td>24</td></tr>
+                                    <tr><td class="font-bold">ES</td><td>30</td><td>16</td><td>27</td></tr>
+                                    <tr><td class="font-bold">CE</td><td>29</td><td>12</td><td>17</td></tr>
+                                    <tr><td class="font-bold">MT</td><td>26</td><td>16</td><td>18</td></tr>
+                                    <tr><td class="font-bold">SE</td><td>26</td><td>14</td><td>23</td></tr>
+                                    <tr><td class="font-bold">AM</td><td>24</td><td>22</td><td>25</td></tr>
+                                    <tr><td class="font-bold">MS</td><td>22</td><td>11</td><td>26</td></tr>
+                                    <tr><td class="font-bold">MA</td><td>19</td><td>16</td><td>31</td></tr>
+                                    <tr><td class="font-bold">RN</td><td>19</td><td>15</td><td>14</td></tr>
+                                    <tr><td class="font-bold">PB</td><td>18</td><td>11</td><td>16</td></tr>
+                                    <tr><td class="font-bold">DF</td><td>16</td><td>20</td><td>17</td></tr>
+                                    <tr><td class="font-bold">AL</td><td>14</td><td>8</td><td>14</td></tr>
+                                    <tr><td class="font-bold">PA</td><td>14</td><td>12</td><td>14</td></tr>
+                                    <tr><td>Outros (AC,AP,PI,RO,RR,TO)</td><td>32</td><td>29</td><td>46</td></tr>
+                                    <tr class="bg-gray-100 font-bold border-t-2 border-gray-400"><td>TOTAL GERAL</td><td>1.372</td><td>1.056</td><td class="text-primary">1.740</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="text-[10px] text-gray-500 p-2">*Nota: O texto principal relata 13 para RS, mas o destaque de 'Maior Volume' menciona 63 para RS em Maio.</p>
+                        </div>
+                    </div>
+
+                    <!-- Entradas por Objeto -->
+                    <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200">
+                        <div class="bg-gray-100 px-6 py-4 border-b border-gray-200">
+                            <h3 class="font-bold text-gray-800 text-lg">Entradas por Objeto de Ação</h3>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead><tr><th>Objeto</th><th>Março</th><th>Abril</th><th>Maio (Maiores)</th></tr></thead>
+                                <tbody>
+                                    <tr class="bg-red-50"><td class="font-bold">PDD ON</td><td>229</td><td>196</td><td class="font-bold text-red-600">259</td></tr>
+                                    <tr class="bg-red-50"><td class="font-bold">Cobrança</td><td>142</td><td>132</td><td class="font-bold text-red-600">243</td></tr>
+                                    <tr class="bg-red-50"><td class="font-bold">Processamento de Valores</td><td>163</td><td>131</td><td class="font-bold text-red-600">201</td></tr>
+                                    <tr class="bg-red-50"><td class="font-bold">Inabilitação/Restrição</td><td>169</td><td>82</td><td class="font-bold text-red-600">125</td></tr>
+                                    <tr class="bg-red-50"><td class="font-bold">PNR ON</td><td>144</td><td>105</td><td class="font-bold text-red-600">125</td></tr>
+                                    <tr class="bg-red-50"><td class="font-bold">Desconhecimento de contratação</td><td>153</td><td>79</td><td class="font-bold text-red-600">90</td></tr>
+                                    <tr><td>Cancelamento</td><td>98</td><td>62</td><td>-</td></tr>
+                                    <tr><td>Conta invadida</td><td>76</td><td>70</td><td>-</td></tr>
+                                    <tr><td>Negativação</td><td>59</td><td>76</td><td>-</td></tr>
+                                    <tr><td>Billing & Collection [MP]</td><td>29</td><td>28</td><td>-</td></tr>
+                                    <tr><td>Dados pessoais</td><td>19</td><td>23</td><td>-</td></tr>
+                                    <tr><td>PNR OFF</td><td>14</td><td>21</td><td>-</td></tr>
+                                    <tr><td>Billing & Collection [Marketplace]</td><td>12</td><td>4</td><td>-</td></tr>
+                                    <tr><td>Enviou e não recebeu</td><td>12</td><td>7</td><td>-</td></tr>
+                                    <tr><td>Demora na entrega</td><td>8</td><td>6</td><td>-</td></tr>
+                                    <tr><td>Transporte</td><td>8</td><td>4</td><td>-</td></tr>
+                                    <tr><td>PDD OFF</td><td>7</td><td>6</td><td>-</td></tr>
+                                    <tr><td>Baixa de publicações</td><td>4</td><td>3</td><td>-</td></tr>
+                                    <tr><td>Outros Diversos</td><td>25</td><td>20</td><td>-</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECÇÃO: EQUIPE & PRODUTIVIDADE -->
+        <section id="equipe" class="content-section">
+            <div class="bg-[#1e293b] text-white py-12 border-b-4 border-secondary">
+                <div class="max-w-7xl mx-auto px-4">
+                    <h2 class="text-3xl font-bold mb-2">Equipe & Produtividade Individual</h2>
+                    <p class="text-slate-400">Organograma, Prazos, Compromissos e Desempenho (Mar/Abr/Mai)</p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 py-10 space-y-12">
+                
+                <!-- Organograma e Movimentação -->
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Organograma -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 md:col-span-2">
+                        <h3 class="font-bold text-primary mb-4 border-b pb-2 text-lg uppercase tracking-wider"><i class="fa-solid fa-sitemap"></i> Organograma da Equipe</h3>
+                        
+                        <div class="grid grid-cols-2 gap-4 text-sm mb-4">
+                            <div class="bg-slate-50 p-3 rounded"><span class="font-bold text-gray-700">Coordenação:</span> Pollyana (PCJ)</div>
+                            <div class="bg-slate-50 p-3 rounded"><span class="font-bold text-gray-700">Lideranças:</span> Sued (SFC) - Suporte/Coord | Lilianny (LFC) - Técnica/Estratégico</div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-x-6 gap-y-4 text-xs">
+                            <div class="border rounded p-3">
+                                <h4 class="font-bold text-primary mb-2 border-b">Bahia</h4>
+                                <p><strong>Advogados:</strong> Ana Beatriz (ABBM), Rayana Machado (RFM), Amanda (ARF)</p>
+                                <p><strong>Estagiários:</strong> Estella Souza (EPSO), Bernardo (BMFE)</p>
+                                <p><strong>Assistente:</strong> (Para RFM)</p>
+                            </div>
+                            <div class="border rounded p-3">
+                                <h4 class="font-bold text-primary mb-2 border-b">Sudeste</h4>
+                                <p><strong>Advogados:</strong> Camila Torres (CCT), Aline Cézar (ALCS), Luanny Santos (LOSS), Erica (ELBM)</p>
+                                <p><strong>Estagiários:</strong> Rodrigo (RHC), Ana Caroline (ACBS), Larissa (LCAR)</p>
+                            </div>
+                            <div class="border rounded p-3">
+                                <h4 class="font-bold text-primary mb-2 border-b">Demais Estados</h4>
+                                <p><strong>Advogados:</strong> Alexandra (ASSA), Gabriela K (GKS), Sérgio (SEF), Elizabeth (EASI), Carla, Patrícia</p>
+                                <p><strong>Assistente:</strong> Priscilla Santos (PFSA)</p>
+                            </div>
+                            <div class="border rounded p-3 bg-yellow-50">
+                                <h4 class="font-bold text-primary mb-2 border-b">Especiais</h4>
+                                <p><strong>Monitoramento:</strong> Adv: -, Ass: Anna Karine (AKMS), Edênio Neto (ESDN)</p>
+                                <p><strong>Habilitação/Ext:</strong> Adv: -, Ass: -, Estag: Maria Eduarda (MEOC)</p>
+                                <p><strong>OBP e OBF:</strong> Adv: -, Ass: -, Estag: Miguel (MBL), Amanda (ASOS), Lorena (LJS)</p>
+                                <p><strong>Base Estratégico:</strong> Adv: Gabriela (GAPR)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Turnover, Novatos e Recessos -->
+                    <div class="space-y-4">
+                        <div class="bg-red-50 p-5 rounded-2xl shadow-sm border border-red-100">
+                            <h4 class="font-bold text-red-800 border-b border-red-200 pb-2 mb-2"><i class="fa-solid fa-person-walking-arrow-right"></i> Turnover (Saídas)</h4>
+                            <p class="text-xs text-gray-700"><strong>Desligamento:</strong> Julia, Gilberto.</p>
+                            <p class="text-xs text-gray-700"><strong>Decisão Pessoal:</strong> Laura, Pamela, Letícia, Rychelle, Mariana, Paulo.</p>
+                        </div>
+                        <div class="bg-blue-50 p-5 rounded-2xl shadow-sm border border-blue-100">
+                            <h4 class="font-bold text-blue-800 border-b border-blue-200 pb-2 mb-2"><i class="fa-solid fa-graduation-cap"></i> Em Treinamento (Novatos)</h4>
+                            <ul class="text-[10px] text-gray-700 space-y-1">
+                                <li><strong>Advogados:</strong> Erica ELBM (3m), Amanda ARF (3m), Camila CCT (2m), Gabriela GKS (1m), Gabriela Prado GAPR (1m), Julia (1m), Sergio SEF (20d), Elizabeth EASI (20d), Carla Mileide (15d), Patricia Silva (2d).</li>
+                                <li><strong>Estagiários:</strong> Amanda (1m), Larissa (1m), Lorena (1m).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-100 p-4 rounded-2xl shadow-sm text-xs text-gray-700">
+                            <h4 class="font-bold text-gray-800 mb-1">Recessos Mapeados</h4>
+                            <p>RFM (MELI): 09/03-13/03 e 06/04-10/04</p>
+                            <p>ESDN (MELI): 02/03-09/03</p>
+                            <p>AKMS (MELI): 20/04-01/05</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produtividade Estagiários -->
+                <div class="bg-white rounded-2xl shadow-sm p-6 border border-gray-200">
+                    <h3 class="font-bold text-gray-800 mb-4 text-lg border-b pb-2"><i class="fa-solid fa-clipboard-user text-secondary"></i> Produtividade Estagiários e Assistentes</h3>
+                    <div class="grid md:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Edenio (ESND):</span> 17 Aud. | Monitoramento: ~80 cards/dia</div>
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Caroline (ACBS):</span> 21 Aud. | Média 14/15 peças (def/rec) + parecer</div>
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Miguel (MBL):</span> 21 Aud. | Média 120 cards/dia</div>
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Estela (EPSO):</span> 24 Aud. | Média 12 peças (def/rec)</div>
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Priscilla (PFSA):</span> 21 Aud. | Média 13 peças (def/rec)</div>
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Rodrigo (RHC):</span> 23 Aud. | Média 10 peças (def/rec)</div>
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Anna Karine (AKMS):</span> 24 Aud. | Média 120 cards/dia</div>
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Amanda (ASOS):</span> Média 40 cards/dia</div>
+                        <div class="bg-gray-50 p-3 rounded"><span class="font-bold">Lorena (LJS):</span> Média 35 cards/dia</div>
+                        <div class="bg-gray-50 p-3 rounded md:col-span-3"><span class="font-bold">Bernardo (BFME):</span> 5 peças e apoio administrativo | <span class="font-bold">Maria Eduarda (MEOC):</span> Apoio Ext.</div>
+                    </div>
+                </div>
+
+                <!-- Tabelas Massivas de Produtividade Advogados por Mês -->
+                <div class="space-y-6">
+                    <h3 class="font-bold text-2xl text-primary border-b-2 border-secondary pb-2">Desempenho Individual de Advogados (Prazos/Compromissos)</h3>
+                    
+                    <!-- MARÇO -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="bg-gray-100 px-4 py-3 border-b"><h4 class="font-bold text-gray-800">MÊS: MARÇO</h4></div>
+                        <div class="p-0 overflow-x-auto">
+                            <table class="data-table text-xs">
+                                <thead>
+                                    <tr class="bg-gray-200"><th colspan="7" class="text-center font-bold">BAHIA</th></tr>
+                                    <tr><th>Usuário</th><th>Total Distribuído</th><th>Total Concluído</th><th>Cancelados</th><th>Prazos (Det.)</th><th>Compromissos (Det.)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>ALINE</td><td>259</td><td>195</td><td>62</td><td>134</td><td>123</td></tr>
+                                    <tr><td>BRENDA</td><td>258</td><td>194</td><td>63</td><td>142</td><td>114</td></tr>
+                                    <tr><td>MARIA LAURA</td><td>257</td><td>192</td><td>65</td><td>140</td><td>117</td></tr>
+                                    <tr><td>MARIA LAURA + LILIANNEY</td><td>257</td><td>193</td><td>64</td><td>149</td><td>118</td></tr>
+                                    <tr><td>RAYANA</td><td>257</td><td>193</td><td>64</td><td>129</td><td>128</td></tr>
+                                    <tr><td>Rychelle</td><td>257</td><td>194</td><td>63</td><td>147</td><td>110</td></tr>
+                                    <tr><td>Rychelle + Sued</td><td>257</td><td>194</td><td>63</td><td>141</td><td>115</td></tr>
+                                </tbody>
+                                <thead>
+                                    <tr class="bg-gray-200"><th colspan="7" class="text-center font-bold">DEMAIS ESTADOS</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Alexandra S. dos Santos</td><td>997</td><td>495</td><td>504</td><td>427</td><td>572</td></tr>
+                                    <tr><td>Alexandra + Lilianny</td><td>18</td><td>13</td><td>7</td><td>11</td><td>9</td></tr>
+                                    <tr><td>Alexandra + Sued</td><td>40</td><td>37</td><td>4</td><td>2</td><td>39</td></tr>
+                                    <tr><td>Ana Beatriz R. B. Moraes</td><td>1155</td><td>615</td><td>542</td><td>526</td><td>629</td></tr>
+                                    <tr><td>Ana Beatriz + Lilianny</td><td>6</td><td>4</td><td>3</td><td>2</td><td>5</td></tr>
+                                    <tr><td>Ana Beatriz + Sued</td><td>55</td><td>46</td><td>11</td><td>2</td><td>55</td></tr>
+                                    <tr><td>Leticia Cristina Bezerra</td><td>429</td><td>287</td><td>144</td><td>229</td><td>190</td></tr>
+                                    <tr><td>Sued Karine Freitas</td><td>7</td><td>112 (?)</td><td>1</td><td>1</td><td>6</td></tr>
+                                    <tr><td>Lilianny Ferreira Cobel</td><td>163</td><td>7</td><td>53</td><td>52</td><td>113</td></tr>
+                                </tbody>
+                                <thead>
+                                    <tr class="bg-gray-200"><th colspan="7" class="text-center font-bold">SUDESTE</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Aline Cezar da Silva</td><td>744</td><td>529</td><td>-</td><td>440</td><td>301</td></tr>
+                                    <tr><td>Caroline B. + Luanny</td><td>266</td><td>240</td><td>-</td><td>266</td><td>0</td></tr>
+                                    <tr><td>Gilberto Guedes da Silva</td><td>1155</td><td>872</td><td>-</td><td>558</td><td>599</td></tr>
+                                    <tr><td>Lilianny Ferreira Cobel</td><td>15</td><td>14</td><td>-</td><td>6</td><td>9</td></tr>
+                                    <tr><td>Sued Karine Freitas</td><td>19</td><td>20</td><td>-</td><td>-</td><td>19</td></tr>
+                                    <tr><td>Luanny O. Santos Silva</td><td>691</td><td>591</td><td>-</td><td>238</td><td>510</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- ABRIL -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="bg-gray-100 px-4 py-3 border-b"><h4 class="font-bold text-gray-800">MÊS: ABRIL</h4></div>
+                        <div class="p-0 overflow-x-auto">
+                            <table class="data-table text-xs">
+                                <thead>
+                                    <tr class="bg-gray-200"><th colspan="7" class="text-center font-bold">BAHIA & DEMAIS ESTADOS (Dados Replicados*)</th></tr>
+                                    <tr><th>Usuário</th><th>Total Distribuído</th><th>Total Concluído</th><th>Cancelados</th><th>Prazos (Det.)</th><th>Compromissos (Det.)</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Amanda R. Fig. + Sued</td><td>11</td><td>10</td><td>1</td><td>3</td><td>8</td></tr>
+                                    <tr><td>Amanda R. Figueirêdo</td><td>167</td><td>118</td><td>49</td><td>65</td><td>102</td></tr>
+                                    <tr><td>Ana Beatriz R. B. Moraes</td><td>343</td><td>271</td><td>72</td><td>118</td><td>227</td></tr>
+                                    <tr><td>Ana Beatriz + Esttela</td><td>47</td><td>36</td><td>11</td><td>49</td><td>5</td></tr>
+                                    <tr><td>Júlia Gabriela Barboza</td><td>29</td><td>29</td><td>0</td><td>8</td><td>21</td></tr>
+                                    <tr><td>Júlia Gab. + Lilianny</td><td>6</td><td>6</td><td>0</td><td>6</td><td>0</td></tr>
+                                    <tr><td>Maria Laura Sousa Silva</td><td>160</td><td>130</td><td>30</td><td>82</td><td>78</td></tr>
+                                    <tr><td>Sued Karine Freitas</td><td>6</td><td>6</td><td>0</td><td>2</td><td>4</td></tr>
+                                    <tr><td>Rayana Fanelli Machado</td><td>381</td><td>292</td><td>91</td><td>181</td><td>200</td></tr>
+                                </tbody>
+                                <thead>
+                                    <tr class="bg-gray-200"><th colspan="7" class="text-center font-bold">SUDESTE</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Aline Cezar da Silva</td><td>843</td><td>541</td><td>303</td><td>371</td><td>470</td></tr>
+                                    <tr><td>Caroline B. + Luanny</td><td>227</td><td>181</td><td>48</td><td>221</td><td>8</td></tr>
+                                    <tr><td>Gilberto Guedes Silva</td><td>775</td><td>549</td><td>228</td><td>322</td><td>455</td></tr>
+                                    <tr><td>Gilberto + Julia</td><td>96</td><td>70</td><td>28</td><td>91</td><td>5</td></tr>
+                                    <tr><td>Júlia Gabriela Barboza</td><td>50</td><td>33</td><td>19</td><td>27</td><td>23</td></tr>
+                                    <tr><td>Luanny O. Santos Silva</td><td>691</td><td>530</td><td>163</td><td>221</td><td>470</td></tr>
+                                </tbody>
+                            </table>
+                            <p class="text-[10px] text-gray-500 p-2">*Nota: No documento original, os dados de "Bahia" e "Demais Estados" para Abril eram idênticos.</p>
+                        </div>
+                    </div>
+
+                    <!-- MAIO -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                        <div class="bg-yellow-50 px-4 py-3 border-b"><h4 class="font-bold text-yellow-800">MÊS: MAIO (Geral)</h4></div>
+                        <div class="p-0 overflow-x-auto">
+                            <table class="data-table text-sm">
+                                <thead>
+                                    <tr><th>Equipe / Região</th><th>Advogado</th><th>Prazos</th><th>Compromissos</th><th class="font-bold text-primary">Total</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-gray-50"><td rowspan="3" class="font-bold align-middle">BAHIA</td><td>ANA BEATRIZ</td><td>83</td><td>141</td><td class="font-bold">224</td></tr>
+                                    <tr class="bg-gray-50"><td>RAYANNE (** Assistente)</td><td>102</td><td>78</td><td class="font-bold">180</td></tr>
+                                    <tr class="bg-gray-50"><td>AMANDA</td><td>79</td><td>113</td><td class="font-bold">192</td></tr>
+                                    
+                                    <tr><td rowspan="6" class="font-bold align-middle">DEMAIS ESTADOS</td><td>ALEXANDRA</td><td>244</td><td>253</td><td class="font-bold">497</td></tr>
+                                    <tr><td>CAMILA</td><td>26</td><td>26</td><td class="font-bold">52</td></tr>
+                                    <tr><td>CARLA</td><td>121</td><td>84</td><td class="font-bold">205</td></tr>
+                                    <tr><td>ERICA</td><td>141</td><td>302</td><td class="font-bold">443</td></tr>
+                                    <tr><td>ROSANGELA</td><td>42</td><td>77</td><td class="font-bold">119</td></tr>
+                                    <tr><td>PATRÍCIA</td><td>123</td><td>226</td><td class="font-bold">349</td></tr>
+
+                                    <tr class="bg-gray-50"><td rowspan="6" class="font-bold align-middle">SUDESTE</td><td>GILBERTO</td><td>129</td><td>183</td><td class="font-bold">312</td></tr>
+                                    <tr class="bg-gray-50"><td>LUANNY</td><td>199</td><td>265</td><td class="font-bold">464</td></tr>
+                                    <tr class="bg-gray-50"><td>ERICA</td><td>22</td><td>43</td><td class="font-bold">65</td></tr>
+                                    <tr class="bg-gray-50"><td>JÚLIA</td><td>120</td><td>126</td><td class="font-bold">246</td></tr>
+                                    <tr class="bg-gray-50"><td>ALINE</td><td>233</td><td>215</td><td class="font-bold">448</td></tr>
+                                    <tr class="bg-gray-50"><td>CAMILA</td><td>75</td><td>25</td><td class="font-bold">100</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-xs">
+            <p>&copy; Relatório de Performance Jurídica Consolidado (Março, Abril e Maio) - Base de Dados Mercado Livre</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconde todas as secções
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostra a secção alvo
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Atualiza os estilos das abas
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+            }
+
+            // Rola suavemente para o topo do conteúdo principal
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+```eof
